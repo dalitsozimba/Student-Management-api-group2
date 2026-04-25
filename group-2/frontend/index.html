@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduRegister | Student Registration System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <span class="logo-icon"><i class="fas fa-graduation-cap"></i></span>
+        Edu<span class="logo-accent">Register</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#stats">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#preview">Students</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="btn btn-nav">Get Started</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="home">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="container hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fas fa-star"></i> Trusted by 500+ Institutions
+        </div>
+        <h1 class="hero-title">
+          Simplify Student<br />
+          <span class="gradient-text">Registration &amp; Management</span>
+        </h1>
+        <p class="hero-desc">
+          EduRegister is a modern, all-in-one student registration platform that 
+          streamlines enrollment, tracks academic progress, and keeps every record 
+          secure and accessible in real time.
+        </p>
+        <div class="hero-actions">
+          <a href="#preview" class="btn btn-primary">
+            <i class="fas fa-play-circle"></i> See It In Action
+          </a>
+          <a href="#features" class="btn btn-outline">
+            Explore Features <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-avatars">
+            <img src="https://i.pravatar.cc/40?img=1" alt="user" />
+            <img src="https://i.pravatar.cc/40?img=2" alt="user" />
+            <img src="https://i.pravatar.cc/40?img=3" alt="user" />
+            <img src="https://i.pravatar.cc/40?img=4" alt="user" />
+          </div>
+          <p><strong>12,000+</strong> students registered this month</p>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card main-card">
+          <div class="card-header-bar">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="card-title-bar">Student Dashboard</span>
+          </div>
+          <div class="card-body">
+            <div class="student-row active">
+              <div class="avatar-circle">AK</div>
+              <div class="student-info">
+                <p class="s-name">Aisha Kamara</p>
+                <p class="s-prog">Computer Science &bull; Year 2</p>
+              </div>
+              <span class="status-badge enrolled">Enrolled</span>
+            </div>
+            <div class="student-row">
+              <div class="avatar-circle purple">BM</div>
+              <div class="student-info">
+                <p class="s-name">Brian Mensah</p>
+                <p class="s-prog">Information Technology &bull; Year 3</p>
+              </div>
+              <span class="status-badge pending">Pending</span>
+            </div>
+            <div class="student-row">
+              <div class="avatar-circle teal">CJ</div>
+              <div class="student-info">
+                <p class="s-name">Clara Johnson</p>
+                <p class="s-prog">Cybersecurity &bull; Year 1</p>
+              </div>
+              <span class="status-badge enrolled">Enrolled</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <p>Registration Progress</p>
+              <div class="progress-track"><div class="progress-fill" style="width:72%"></div></div>
+              <span>72% Complete</span>
+            </div>
+          </div>
+        </div>
+        <div class="floating-card fc-1">
+          <i class="fas fa-user-check"></i>
+          <div>
+            <p class="fc-num">1,248</p>
+            <p class="fc-label">New Registrations</p>
+          </div>
+        </div>
+        <div class="floating-card fc-2">
+          <i class="fas fa-chart-line"></i>
+          <div>
+            <p class="fc-num">98.4%</p>
+            <p class="fc-label">System Uptime</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STATS ========== -->
+  <section class="stats" id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-users"></i></div>
+          <h3 class="stat-number" data-target="50000">0</h3>
+          <p class="stat-label">Students Registered</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple"><i class="fas fa-university"></i></div>
+          <h3 class="stat-number" data-target="500">0</h3>
+          <p class="stat-label">Partner Institutions</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon teal"><i class="fas fa-book-open"></i></div>
+          <h3 class="stat-number" data-target="1200">0</h3>
+          <p class="stat-label">Programs Available</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange"><i class="fas fa-award"></i></div>
+          <h3 class="stat-number" data-target="99">0</h3>
+          <p class="stat-label">% Satisfaction Rate</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURES ========== -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Why Choose Us</span>
+        <h2>Everything You Need to<br /><span class="gradient-text">Manage Students Efficiently</span></h2>
+        <p>Powerful tools built for modern academic institutions — from registration to graduation.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3>Instant Registration</h3>
+          <p>Students can complete their registration in under 3 minutes with our smart, guided form system.</p>
+          <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="feature-card featured">
+          <div class="feature-badge">Most Popular</div>
+          <div class="feature-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>Secure Data Storage</h3>
+          <p>All student records are encrypted and stored with bank-grade security protocols, ensuring full compliance.</p>
+          <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3>Mobile Responsive</h3>
+          <p>Fully optimized for phones, tablets, and desktops — access the platform from any device, anywhere.</p>
+          <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-chart-bar"></i>
+          </div>
+          <h3>Real-Time Analytics</h3>
+          <p>Monitor enrollment trends, program distribution, and student status with live dashboard insights.</p>
+          <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-sync-alt"></i>
+          </div>
+          <h3>CRUD API Integration</h3>
+          <p>Full RESTful API for creating, reading, updating, and deleting student records programmatically.</p>
+          <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-envelope-open-text"></i>
+          </div>
+          <h3>Automated Notifications</h3>
+          <p>Send automatic email confirmations and status updates to students upon registration or changes.</p>
+          <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STUDENT PREVIEW ========== -->
+  <section class="preview" id="preview">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Student Records</span>
+        <h2>Manage Every Student<br /><span class="gradient-text">From One Place</span></h2>
+        <p>Add, view, update, and remove student records with a clean and intuitive interface.</p>
+      </div>
+      <div class="preview-wrapper">
+        <div class="preview-sidebar">
+          <div class="sidebar-search">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search students..." id="searchInput" />
+          </div>
+          <ul class="filter-list">
+            <li class="active" data-filter="all">All Students <span>6</span></li>
+            <li data-filter="Enrolled">Enrolled <span>4</span></li>
+            <li data-filter="Pending">Pending <span>1</span></li>
+            <li data-filter="Inactive">Inactive <span>1</span></li>
+          </ul>
+        </div>
+        <div class="preview-table-wrap">
+          <div class="table-toolbar">
+            <h4>Student Records</h4>
+            <button class="btn btn-sm btn-primary" id="addStudentBtn">
+              <i class="fas fa-plus"></i> Add Student
+            </button>
+          </div>
+          <div class="table-responsive">
+            <table class="student-table" id="studentTable">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Student No.</th>
+                  <th>Program</th>
+                  <th>Year</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody">
+                <tr data-status="Enrolled">
+                  <td><div class="td-name"><div class="avatar-sm">AK</div> Aisha Kamara</div></td>
+                  <td>STU-2024-001</td>
+                  <td>Computer Science</td>
+                  <td>Year 2</td>
+                  <td><span class="status-badge enrolled">Enrolled</span></td>
+                  <td class="actions"><button class="icon-btn edit"><i class="fas fa-pen"></i></button><button class="icon-btn delete"><i class="fas fa-trash"></i></button></td>
+                </tr>
+                <tr data-status="Pending">
+                  <td><div class="td-name"><div class="avatar-sm purple">BM</div> Brian Mensah</div></td>
+                  <td>STU-2024-002</td>
+                  <td>Information Technology</td>
+                  <td>Year 3</td>
+                  <td><span class="status-badge pending">Pending</span></td>
+                  <td class="actions"><button class="icon-btn edit"><i class="fas fa-pen"></i></button><button class="icon-btn delete"><i class="fas fa-trash"></i></button></td>
+                </tr>
+                <tr data-status="Enrolled">
+                  <td><div class="td-name"><div class="avatar-sm teal">CJ</div> Clara Johnson</div></td>
+                  <td>STU-2024-003</td>
+                  <td>Cybersecurity</td>
+                  <td>Year 1</td>
+                  <td><span class="status-badge enrolled">Enrolled</span></td>
+                  <td class="actions"><button class="icon-btn edit"><i class="fas fa-pen"></i></button><button class="icon-btn delete"><i class="fas fa-trash"></i></button></td>
+                </tr>
+                <tr data-status="Enrolled">
+                  <td><div class="td-name"><div class="avatar-sm orange">DA</div> David Asante</div></td>
+                  <td>STU-2024-004</td>
+                  <td>Software Engineering</td>
+                  <td>Year 4</td>
+                  <td><span class="status-badge enrolled">Enrolled</span></td>
+                  <td class="actions"><button class="icon-btn edit"><i class="fas fa-pen"></i></button><button class="icon-btn delete"><i class="fas fa-trash"></i></button></td>
+                </tr>
+                <tr data-status="Inactive">
+                  <td><div class="td-name"><div class="avatar-sm pink">EN</div> Eva Nkrumah</div></td>
+                  <td>STU-2024-005</td>
+                  <td>Data Science</td>
+                  <td>Year 2</td>
+                  <td><span class="status-badge inactive">Inactive</span></td>
+                  <td class="actions"><button class="icon-btn edit"><i class="fas fa-pen"></i></button><button class="icon-btn delete"><i class="fas fa-trash"></i></button></td>
+                </tr>
+                <tr data-status="Enrolled">
+                  <td><div class="td-name"><div class="avatar-sm">FO</div> Felix Osei</div></td>
+                  <td>STU-2024-006</td>
+                  <td>Network Engineering</td>
+                  <td>Year 1</td>
+                  <td><span class="status-badge enrolled">Enrolled</span></td>
+                  <td class="actions"><button class="icon-btn edit"><i class="fas fa-pen"></i></button><button class="icon-btn delete"><i class="fas fa-trash"></i></button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <p>Showing <strong>6</strong> of <strong>6</strong> students</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HOW IT WORKS ========== -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">The Process</span>
+        <h2>Get Started in<br /><span class="gradient-text">Three Simple Steps</span></h2>
+        <p>Onboarding your institution takes less than 10 minutes.</p>
+      </div>
+      <div class="steps-container">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <div class="step-icon"><i class="fas fa-building"></i></div>
+          <h3>Register Your Institution</h3>
+          <p>Sign up and configure your institution profile, programs, and year levels in the admin panel.</p>
+        </div>
+        <div class="step-connector"><i class="fas fa-chevron-right"></i></div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <div class="step-icon purple"><i class="fas fa-user-plus"></i></div>
+          <h3>Enroll Students</h3>
+          <p>Add student records via the dashboard or let students self-register using a shareable link.</p>
+        </div>
+        <div class="step-connector"><i class="fas fa-chevron-right"></i></div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <div class="step-icon teal"><i class="fas fa-tasks"></i></div>
+          <h3>Manage &amp; Monitor</h3>
+          <p>Track, update, and manage all student records and statuses from a central, real-time dashboard.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section class="contact" id="contact">
+    <div class="container contact-container">
+      <div class="contact-info">
+        <span class="section-tag">Get In Touch</span>
+        <h2>Ready to <span class="gradient-text">Transform Your</span> Institution?</h2>
+        <p>Fill out the form and our team will get back to you within 24 hours.</p>
+        <div class="contact-details">
+          <div class="contact-detail-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <p class="detail-label">Location</p>
+              <p class="detail-value">Accra, Ghana</p>
+            </div>
+          </div>
+          <div class="contact-detail-item">
+            <div class="contact-icon purple"><i class="fas fa-envelope"></i></div>
+            <div>
+              <p class="detail-label">Email</p>
+              <p class="detail-value">hello@eduregister.com</p>
+            </div>
+          </div>
+          <div class="contact-detail-item">
+            <div class="contact-icon teal"><i class="fas fa-phone-alt"></i></div>
+            <div>
+              <p class="detail-label">Phone</p>
+              <p class="detail-value">+233 20 000 0000</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-wrap">
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" placeholder="John" required />
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" placeholder="Doe" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="john@university.edu" required />
+          </div>
+          <div class="form-group">
+            <label for="institution">Institution Name</label>
+            <input type="text" id="institution" placeholder="University of Ghana" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="Tell us about your needs..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary full-width">
+            Send Message <i class="fas fa-paper-plane"></i>
+          </button>
+          <p class="form-note" id="formNote"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <span class="logo-icon"><i class="fas fa-graduation-cap"></i></span>
+          Edu<span class="logo-accent">Register</span>
+        </a>
+        <p>Modern student registration system built for the next generation of academic institutions.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#preview">Student Portal</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#">API Docs</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 EduRegister. All rights reserved. Built with &hearts; by Group 2.</p>
+    </div>
+  </footer>
+
+  <!-- ========== ADD STUDENT MODAL ========== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add New Student</h3>
+        <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+      </div>
+      <form class="modal-form" id="modalForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="mFullName" placeholder="e.g. Aisha Kamara" required />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="mEmail" placeholder="student@school.edu" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Student Number</label>
+            <input type="text" id="mStudentNum" placeholder="STU-2024-007" required />
+          </div>
+          <div class="form-group">
+            <label>Year of Study</label>
+            <select id="mYear">
+              <option value="Year 1">Year 1</option>
+              <option value="Year 2">Year 2</option>
+              <option value="Year 3">Year 3</option>
+              <option value="Year 4">Year 4</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Program</label>
+            <input type="text" id="mProgram" placeholder="e.g. Computer Science" required />
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="mStatus">
+              <option value="Enrolled">Enrolled</option>
+              <option value="Pending">Pending</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ===== NAVBAR SCROLL EFFECT =====
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // ===== HAMBURGER MENU =====
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      hamburger.classList.toggle('active');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        hamburger.classList.remove('active');
+      });
+    });
+
+    // ===== COUNTER ANIMATION =====
+    function animateCounter(el) {
+      const target = parseInt(el.getAttribute('data-target'));
+      const duration = 1800;
+      const step = target / (duration / 16);
+      let current = 0;
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        el.textContent = Math.floor(current).toLocaleString() + (el.closest('.stat-card').querySelector('.stat-label').textContent.includes('%') ? '%' : '+');
+      }, 16);
+    }
+    const statsSection = document.getElementById('stats');
+    let counted = false;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting && !counted) {
+        counted = true;
+        document.querySelectorAll('.stat-number').forEach(animateCounter);
+      }
+    }, { threshold: 0.4 });
+    observer.observe(statsSection);
+
+    // ===== TABLE FILTER =====
+    const filterItems = document.querySelectorAll('.filter-list li');
+    const tableRows = document.querySelectorAll('#tableBody tr');
+    filterItems.forEach(item => {
+      item.addEventListener('click', () => {
+        filterItems.forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+        const filter = item.getAttribute('data-filter');
+        tableRows.forEach(row => {
+          row.style.display = (filter === 'all' || row.getAttribute('data-status') === filter) ? '' : 'none';
+        });
+      });
+    });
+
+    // ===== SEARCH =====
+    document.getElementById('searchInput').addEventListener('input', function () {
+      const val = this.value.toLowerCase();
+      tableRows.forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(val) ? '' : 'none';
+      });
+    });
+
+    // ===== MODAL =====
+    const modal = document.getElementById('modalOverlay');
+    document.getElementById('addStudentBtn').addEventListener('click', () => modal.classList.add('show'));
+    document.getElementById('modalClose').addEventListener('click', () => modal.classList.remove('show'));
+    document.getElementById('cancelModal').addEventListener('click', () => modal.classList.remove('show'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('show'); });
+
+    const avatarColors = ['', 'purple', 'teal', 'orange', 'pink'];
+    let colorIdx = 0;
+    document.getElementById('modalForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const fullName = document.getElementById('mFullName').value.trim();
+      const email = document.getElementById('mEmail').value.trim();
+      const studentNum = document.getElementById('mStudentNum').value.trim();
+      const year = document.getElementById('mYear').value;
+      const program = document.getElementById('mProgram').value.trim();
+      const status = document.getElementById('mStatus').value;
+      if (!fullName || !email || !studentNum || !program) return;
+
+      const initials = fullName.split(' ').slice(0, 2).map(n => n[0]).join('').toUpperCase();
+      const color = avatarColors[colorIdx++ % avatarColors.length];
+      const statusClass = status.toLowerCase();
+      const tbody = document.getElementById('tableBody');
+      const tr = document.createElement('tr');
+      tr.setAttribute('data-status', status);
+      tr.innerHTML = `
+        <td><div class="td-name"><div class="avatar-sm ${color}">${initials}</div> ${fullName}</div></td>
+        <td>${studentNum}</td>
+        <td>${program}</td>
+        <td>${year}</td>
+        <td><span class="status-badge ${statusClass}">${status}</span></td>
+        <td class="actions">
+          <button class="icon-btn edit"><i class="fas fa-pen"></i></button>
+          <button class="icon-btn delete"><i class="fas fa-trash"></i></button>
+        </td>`;
+      tbody.appendChild(tr);
+      tr.querySelector('.delete').addEventListener('click', () => tr.remove());
+      this.reset();
+      modal.classList.remove('show');
+    });
+
+    // Delete existing rows
+    document.querySelectorAll('.icon-btn.delete').forEach(btn => {
+      btn.addEventListener('click', () => btn.closest('tr').remove());
+    });
+
+    // ===== CONTACT FORM =====
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const note = document.getElementById('formNote');
+      note.textContent = 'Thank you! We will get back to you shortly.';
+      note.style.color = '#10b981';
+      this.reset();
+    });
+
+    // ===== SCROLL REVEAL =====
+    const revealEls = document.querySelectorAll('.feature-card, .stat-card, .step-card');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>

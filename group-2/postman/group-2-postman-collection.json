@@ -1,0 +1,321 @@
+{
+  "info": {
+    "_postman_id": "group2-eduregister-collection-v1",
+    "name": "Group 2 – EduRegister CRUD API",
+    "description": "Postman collection for testing all EduRegister Student Registration System endpoints.\n\nBase URL: http://localhost:3000\n\nStudent fields:\n- id (auto-generated)\n- fullName\n- email\n- studentNumber\n- program\n- yearOfStudy  (Year 1 | Year 2 | Year 3 | Year 4)\n- status       (Enrolled | Pending | Inactive)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "studentId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "GET / – API Root",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": ["{{baseUrl}}"],
+              "path": [""]
+            },
+            "description": "Returns API info and available endpoints."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "GET /api/students – Get All Students",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/students",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "students"]
+            },
+            "description": "Retrieves a list of all registered students."
+          },
+          "response": [
+            {
+              "name": "200 OK – All Students",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/students",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "students"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"success\": true,\n  \"count\": 5,\n  \"data\": [\n    { \"id\": 1, \"fullName\": \"Aisha Kamara\", \"email\": \"aisha.kamara@eduregister.com\", \"studentNumber\": \"STU-2024-001\", \"program\": \"Computer Science\", \"yearOfStudy\": \"Year 2\", \"status\": \"Enrolled\" }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /api/students?status=Enrolled – Filter by Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/students?status=Enrolled",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "students"],
+              "query": [{ "key": "status", "value": "Enrolled" }]
+            },
+            "description": "Filter students by status. Allowed values: Enrolled, Pending, Inactive."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/students?program=Computer – Filter by Program",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/students?program=Computer",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "students"],
+              "query": [{ "key": "program", "value": "Computer" }]
+            },
+            "description": "Filter students by program name (partial match)."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/students/:id – Get Student by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/students/{{studentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "students", "{{studentId}}"]
+            },
+            "description": "Retrieves a single student by their numeric ID. Update the {{studentId}} variable to test different students."
+          },
+          "response": [
+            {
+              "name": "200 OK – Student Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/students/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "students", "1"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"success\": true,\n  \"data\": { \"id\": 1, \"fullName\": \"Aisha Kamara\", \"email\": \"aisha.kamara@eduregister.com\", \"studentNumber\": \"STU-2024-001\", \"program\": \"Computer Science\", \"yearOfStudy\": \"Year 2\", \"status\": \"Enrolled\" }\n}"
+            },
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/students/999",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "students", "999"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Student with ID 999 not found.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST /api/students – Create New Student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Grace Ofosu\",\n  \"email\": \"grace.ofosu@eduregister.com\",\n  \"studentNumber\": \"STU-2024-006\",\n  \"program\": \"Information Systems\",\n  \"yearOfStudy\": \"Year 1\",\n  \"status\": \"Enrolled\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/students",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "students"]
+            },
+            "description": "Creates a new student record.\n\nRequired fields: fullName, email, studentNumber, program, yearOfStudy, status\n\nAllowed yearOfStudy: Year 1, Year 2, Year 3, Year 4\nAllowed status: Enrolled, Pending, Inactive"
+          },
+          "response": [
+            {
+              "name": "201 Created – Student Added",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"Grace Ofosu\",\n  \"email\": \"grace.ofosu@eduregister.com\",\n  \"studentNumber\": \"STU-2024-006\",\n  \"program\": \"Information Systems\",\n  \"yearOfStudy\": \"Year 1\",\n  \"status\": \"Enrolled\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/students",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "students"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Student created successfully.\",\n  \"data\": { \"id\": 6, \"fullName\": \"Grace Ofosu\", \"email\": \"grace.ofosu@eduregister.com\", \"studentNumber\": \"STU-2024-006\", \"program\": \"Information Systems\", \"yearOfStudy\": \"Year 1\", \"status\": \"Enrolled\" }\n}"
+            },
+            {
+              "name": "400 Bad Request – Validation Error",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"\",\n  \"email\": \"not-an-email\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/students",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "students"]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"success\": false,\n  \"errors\": [\n    \"fullName must be at least 2 characters.\",\n    \"A valid email address is required.\"\n  ]\n}"
+            },
+            {
+              "name": "409 Conflict – Duplicate Student Number",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"Test User\",\n  \"email\": \"test@school.com\",\n  \"studentNumber\": \"STU-2024-001\",\n  \"program\": \"CS\",\n  \"yearOfStudy\": \"Year 1\",\n  \"status\": \"Enrolled\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/students",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "students"]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Student number 'STU-2024-001' already exists.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "PUT /api/students/:id – Update Student",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"yearOfStudy\": \"Year 3\",\n  \"status\": \"Enrolled\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/students/{{studentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "students", "{{studentId}}"]
+            },
+            "description": "Partially or fully updates a student's record. Only include the fields you want to change."
+          },
+          "response": [
+            {
+              "name": "200 OK – Student Updated",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"yearOfStudy\": \"Year 3\",\n  \"status\": \"Enrolled\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/students/2",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "students", "2"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Student updated successfully.\",\n  \"data\": { \"id\": 2, \"fullName\": \"Brian Mensah\", \"email\": \"brian.mensah@eduregister.com\", \"studentNumber\": \"STU-2024-002\", \"program\": \"Information Technology\", \"yearOfStudy\": \"Year 3\", \"status\": \"Enrolled\" }\n}"
+            }
+          ]
+        },
+        {
+          "name": "DELETE /api/students/:id – Delete Student",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/students/{{studentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "students", "{{studentId}}"]
+            },
+            "description": "Permanently deletes a student record by ID."
+          },
+          "response": [
+            {
+              "name": "200 OK – Student Deleted",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/students/5",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "students", "5"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Student 'Eva Nkrumah' deleted successfully.\",\n  \"data\": { \"id\": 5, \"fullName\": \"Eva Nkrumah\", \"email\": \"eva.nkrumah@eduregister.com\", \"studentNumber\": \"STU-2024-005\", \"program\": \"Data Science\", \"yearOfStudy\": \"Year 2\", \"status\": \"Inactive\" }\n}"
+            },
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/students/999",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "students", "999"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Student with ID 999 not found.\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
